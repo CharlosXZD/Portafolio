@@ -21,6 +21,7 @@ import BrandTile from '../BrandTile.jsx'
 const settle = { type: 'spring', bounce: 0, duration: 0.8 }
 
 const ElementaTable = lazy(() => import('./ElementaTable.jsx'))
+const GravitySandbox = lazy(() => import('../gravity/GravitySandbox.jsx'))
 
 
 /* A phone with a thin bezel; the image is a real screenshot */
@@ -840,6 +841,198 @@ function Specs({ project, s, tone }) {
   )
 }
 
+/* ---------- DataTable: a plain results table, with optional figures underneath ---------- */
+function DataTable({ project, s, tone }) {
+  const { pick } = useLanguage()
+  const t = toneClasses(tone, project.stage)
+  const dark = tone === 'dark'
+  const cell = 'px-5 py-4 align-top sm:px-6'
+  return (
+    <section className={t.className} style={t.style}>
+      <div className="mx-auto max-w-5xl px-6 py-24 sm:py-32">
+        <div className="max-w-2xl">
+          <Eyebrow color={project.brand.color} dark={dark}>
+            {pick(s.eyebrow)}
+          </Eyebrow>
+          <h2
+            className="mt-3 text-balance font-semibold"
+            style={{ fontSize: 'clamp(2rem, 4.6vw, 3.5rem)', lineHeight: 1.06, letterSpacing: '-0.035em' }}
+          >
+            {pick(s.heading)}
+          </h2>
+          {s.body && (
+            <p className={`mt-4 text-lg leading-relaxed text-pretty ${dark ? 'text-white/65' : 'text-neutral-600 dark:text-neutral-400'}`}>
+              {pick(s.body)}
+            </p>
+          )}
+        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ ...settle, duration: 0.9 }}
+          className={`mt-12 overflow-x-auto rounded-[1.75rem] ring-1 ${
+            dark ? 'bg-white/[0.04] ring-white/10' : 'bg-neutral-100 ring-black/5 dark:bg-neutral-900 dark:ring-white/10'
+          }`}
+        >
+          <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+            {s.caption && <caption className="sr-only">{pick(s.caption)}</caption>}
+            <thead>
+              <tr className={dark ? 'text-white/55' : 'text-neutral-500 dark:text-neutral-400'}>
+                {s.columns.map((c) => (
+                  <th key={pick(c)} scope="col" className={`${cell} text-eyebrow font-medium`}>
+                    {pick(c)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {s.rows.map((row, i) => (
+                <tr key={i} className={`border-t ${dark ? 'border-white/10' : 'border-neutral-200 dark:border-neutral-800'}`}>
+                  {row.map((value, j) =>
+                    j === 0 ? (
+                      <th key={j} scope="row" className={`${cell} text-base font-semibold`}>
+                        {pick(value)}
+                      </th>
+                    ) : (
+                      <td key={j} className={`${cell} tabular-nums ${dark ? 'text-white/80' : 'text-neutral-700 dark:text-neutral-300'}`}>
+                        {pick(value)}
+                      </td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </motion.div>
+        {s.note && (
+          <p className={`mt-4 max-w-3xl text-xs leading-relaxed ${dark ? 'text-white/50' : 'text-neutral-500 dark:text-neutral-400'}`}>
+            {pick(s.note)}
+          </p>
+        )}
+        {s.figures && (
+          <div className="mt-14 grid gap-4 md:grid-cols-2">
+            {s.figures.map((f) => (
+              <figure key={f.image} className="overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-black/5 dark:ring-white/10">
+                <img src={f.image} alt={pick(f.alt)} loading="lazy" className="block w-full" />
+                <figcaption className="border-t border-neutral-200 px-5 py-4 text-sm leading-relaxed text-pretty text-neutral-700">
+                  {pick(f.caption)}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Simulator: the real thing, running in the page ---------- */
+function Simulator({ project, s, tone }) {
+  const { pick } = useLanguage()
+  const t = toneClasses(tone, project.stage)
+  const dark = tone === 'dark'
+  return (
+    <section className={t.className} style={t.style}>
+      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        <div className="max-w-2xl">
+          <Eyebrow color={project.brand.color} dark={dark}>
+            {pick(s.eyebrow)}
+          </Eyebrow>
+          <h2
+            className="mt-3 text-balance font-semibold"
+            style={{ fontSize: 'clamp(2rem, 4.6vw, 3.5rem)', lineHeight: 1.06, letterSpacing: '-0.035em' }}
+          >
+            {pick(s.heading)}
+          </h2>
+          <p className={`mt-4 text-lg leading-relaxed text-pretty ${dark ? 'text-white/65' : 'text-neutral-600 dark:text-neutral-400'}`}>
+            {pick(s.body)}
+          </p>
+        </div>
+        <div className="mt-12">
+          <Suspense fallback={<div className="aspect-[16/10] rounded-[1.75rem] bg-black/40" />}>
+            <GravitySandbox poster={s.poster} posterAlt={pick(s.posterAlt)} />
+          </Suspense>
+        </div>
+        {s.note && (
+          <p className={`mt-5 max-w-3xl text-xs leading-relaxed ${dark ? 'text-white/50' : 'text-neutral-500 dark:text-neutral-400'}`}>
+            {pick(s.note)}
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Links: where to read it, how it is licensed, how AI was used ---------- */
+function Links({ project, s, tone }) {
+  const { pick } = useLanguage()
+  const t = toneClasses(tone, project.stage)
+  const dark = tone === 'dark'
+  const card = `rounded-[1.75rem] p-6 ring-1 sm:p-8 ${
+    dark ? 'bg-white/[0.04] ring-white/10' : 'bg-neutral-100 ring-black/5 dark:bg-neutral-900 dark:ring-white/10'
+  }`
+  const body = `mt-3 text-base leading-relaxed text-pretty ${dark ? 'text-white/75' : 'text-neutral-700 dark:text-neutral-300'}`
+  return (
+    <section className={t.className} style={t.style}>
+      <div className="mx-auto max-w-5xl px-6 py-24 sm:py-32">
+        <div className="max-w-2xl">
+          <Eyebrow color={project.brand.color} dark={dark}>
+            {pick(s.eyebrow)}
+          </Eyebrow>
+          <h2
+            className="mt-3 text-balance font-semibold"
+            style={{ fontSize: 'clamp(2rem, 4.6vw, 3.5rem)', lineHeight: 1.06, letterSpacing: '-0.035em' }}
+          >
+            {pick(s.heading)}
+          </h2>
+        </div>
+        <div className="mt-10 flex flex-wrap gap-3">
+          {s.links.map((l, i) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noreferrer"
+              className={`pressable inline-flex items-center rounded-full px-6 py-3 text-sm font-medium transition-colors ${
+                i === 0
+                  ? dark
+                    ? 'bg-white text-neutral-900 hover:bg-neutral-200'
+                    : 'bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200'
+                  : dark
+                    ? 'text-white ring-1 ring-white/30 ring-inset hover:bg-white/10'
+                    : 'text-neutral-700 ring-1 ring-neutral-200 ring-inset hover:bg-neutral-50 dark:text-neutral-300 dark:ring-neutral-800 dark:hover:bg-neutral-900'
+              }`}
+            >
+              {pick(l.label)}
+            </a>
+          ))}
+        </div>
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {[s.license, s.disclosure].map((c) => (
+            <div key={pick(c.eyebrow)} className={card}>
+              <Eyebrow color={project.brand.color} dark={dark}>
+                {pick(c.eyebrow)}
+              </Eyebrow>
+              <p className={body}>{pick(c.text)}</p>
+              {c.href && (
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`mt-4 inline-block text-sm font-medium underline underline-offset-4 ${dark ? 'text-white' : 'text-neutral-900 dark:text-white'}`}
+                >
+                  {pick(c.linkLabel)}
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 const chapters = {
   hero: Hero,
   statement: Statement,
@@ -852,6 +1045,9 @@ const chapters = {
   glance: Glance,
   note: Note,
   specs: Specs,
+  datatable: DataTable,
+  links: Links,
+  simulator: Simulator,
 }
 
 function Showcase({ project }) {

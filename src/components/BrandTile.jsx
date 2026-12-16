@@ -64,7 +64,7 @@ function OhmsteadGlyph() {
 
 // A project's logo as an app-icon tile, in its own brand color
 function BrandTile({ project, className = '', shadow = true }) {
-  const { color, tile, mark, background, glyph } = project.brand
+  const { color, tile, mark, background, glyph, fill } = project.brand
 
   return (
     <div
@@ -81,7 +81,11 @@ function BrandTile({ project, className = '', shadow = true }) {
         <img
           src={mark}
           alt={`${project.title} logo`}
-          className="relative h-full w-full object-contain p-[14%] drop-shadow-sm"
+          className={
+            fill
+              ? 'relative h-full w-full scale-[1.12] object-cover'
+              : 'relative h-full w-full object-contain p-[14%] drop-shadow-sm'
+          }
         />
       ) : glyph === 'elementa' ? (
         <ElementaGlyph />

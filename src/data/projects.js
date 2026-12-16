@@ -1172,6 +1172,307 @@ export const projects = [
       { type: 'glance', tone: 'light' },
     ],
   },
+  {
+    slug: 'gravity-sandbox',
+    title: 'Gravity Sandbox',
+    role: { en: 'Solo Developer', es: 'Desarrollador en Solitario' },
+    period: { en: 'Fall 2026 · finished December 2026', es: 'Otoño 2026 · terminado en diciembre de 2026' },
+    tagline: {
+      en: 'A 2D N-body simulator of the Sun and six planets, written in C++. Click a planet, change its mass, and watch how the solar system responds.',
+      es: 'Un simulador 2D de N cuerpos del Sol y seis planetas, escrito en C++. Haz clic en un planeta, cambia su masa y mira cómo responde el sistema solar.',
+    },
+    tech: ['C++', 'openFrameworks 0.12.1', 'Xcode', 'macOS'],
+    team: { en: 'Solo', es: 'En solitario' },
+    platform: { en: 'macOS desktop app', es: 'App de escritorio para macOS' },
+    // Kept off the home grid for now (a link for the ECE 270 report), but part of the "next project" rotation.
+    hideFromGrid: true,
+    repoUrl: 'https://github.com/CharlosXZD/ECE270_Gravity_Sandbox',
+    brand: { color: '#2f6fe0', tile: '#0b1030', mark: '/projects/gravity-sandbox/icon.webp', fill: true },
+    stage: { bg: '#070b1a' },
+    glance: {
+      different: {
+        en: 'It measures its own error: the live energy and angular momentum drift shows how good each numerical method is.',
+        es: 'Mide su propio error: la deriva en vivo de la energía y del momento angular muestra qué tan buen método es cada uno.',
+      },
+      features: {
+        en: ['Sun and six planets', 'Euler, velocity Verlet and RK4', 'Click to edit a mass', 'Remove and restore planets', 'Energy and momentum drift readout', 'Fading orbit trails', 'Zoom, camera, pause and speed'],
+        es: ['Sol y seis planetas', 'Euler, Verlet de velocidad y RK4', 'Clic para editar una masa', 'Quitar y restaurar planetas', 'Lectura de deriva de energía y momento', 'Estelas de órbita que se desvanecen', 'Zoom, cámara, pausa y velocidad'],
+      },
+    },
+    story: [
+      {
+        type: 'hero',
+        eyebrow: { en: 'ECE 270 final project · Solo', es: 'Proyecto final de ECE 270 · En solitario' },
+        tagline: {
+          en: 'Click a planet, change its mass, and watch how the solar system responds.',
+          es: 'Haz clic en un planeta, cambia su masa y mira cómo responde el sistema solar.',
+        },
+        chip: { en: 'Course project · December 2026', es: 'Proyecto de curso · diciembre de 2026' },
+        image: '/projects/gravity-sandbox/app1.webp',
+        alt: {
+          en: 'Gravity Sandbox running: the Sun and planets with fading orbit trails, Jupiter selected, and a side panel showing its mass, distance and speed',
+          es: 'Gravity Sandbox en ejecución: el Sol y los planetas con estelas de órbita que se desvanecen, Júpiter seleccionado y un panel lateral con su masa, distancia y velocidad',
+        },
+      },
+      {
+        type: 'note',
+        tone: 'light',
+        eyebrow: { en: 'THE COURSE', es: 'EL CURSO' },
+        headline: { en: 'A final project for ECE 270.', es: 'Un proyecto final para ECE 270.' },
+        paragraphs: {
+          en: [
+            'ECE 270, Computer Methods in ECE, Fall 2026, University of Michigan-Dearborn, taught by Paul Watta. I worked on it alone, from the proposal to the final report.',
+            'The course set some rules for the code: classes and fixed-size arrays, no std::vector, and float precision throughout.',
+          ],
+          es: [
+            'ECE 270, Métodos Computacionales en ECE, otoño de 2026, University of Michigan-Dearborn, con el profesor Paul Watta. Lo hice yo solo, desde la propuesta hasta el informe final.',
+            'El curso puso algunas reglas para el código: clases y arreglos de tamaño fijo, sin std::vector, y precisión float en todo el programa.',
+          ],
+        },
+      },
+      {
+        type: 'simulator',
+        tone: 'dark',
+        eyebrow: { en: 'TRY IT', es: 'PRUÉBALO' },
+        heading: { en: 'Run it right here.', es: 'Ejecútalo aquí mismo.' },
+        body: {
+          en: 'Click a planet, then change its mass, remove it, or switch the numerical method. Try Euler on Earth and watch the orbit spiral out.',
+          es: 'Haz clic en un planeta y luego cambia su masa, quítalo o cambia el método numérico. Prueba Euler con la Tierra y mira cómo la órbita se espiraliza hacia afuera.',
+        },
+        poster: '/projects/gravity-sandbox/app1.webp',
+        posterAlt: { en: 'A screenshot of the Gravity Sandbox app', es: 'Una captura de la app Gravity Sandbox' },
+        note: {
+          en: 'This is a web version. The physics is the original C++ from the project, compiled to WebAssembly, so it runs the same code. The drawing, mouse and keyboard handling are rewritten for the browser, and the zoom here stops at a minimum so the view cannot flip. The macOS openFrameworks app is the project itself. Digits at the float precision floor (around 10⁻⁵) can differ slightly from the report, because each machine rounds the last bit a little differently.',
+          es: 'Esta es una versión web. La física es el C++ original del proyecto, compilado a WebAssembly, así que ejecuta el mismo código. El dibujo, el ratón y el teclado están reescritos para el navegador, y aquí el zoom se detiene en un mínimo para que la vista no se invierta. La app de openFrameworks para macOS es el proyecto en sí. Los dígitos en el límite de precisión de float (cerca de 10⁻⁵) pueden diferir un poco del informe, porque cada máquina redondea el último bit de forma ligeramente distinta.',
+        },
+      },
+      {
+        type: 'bento',
+        tone: 'soft',
+        eyebrow: { en: 'WHAT IT DOES', es: 'QUÉ HACE' },
+        heading: { en: 'A solar system you can poke.', es: 'Un sistema solar con el que puedes jugar.' },
+        tiles: [
+          {
+            kind: 'art',
+            image: '/projects/gravity-sandbox/app2.webp',
+            caption: { en: 'The inner planets on their orbits, with Earth selected', es: 'Los planetas interiores en sus órbitas, con la Tierra seleccionada' },
+            span: 'col-span-2 row-span-2',
+            position: 'left center',
+          },
+          {
+            kind: 'text',
+            eyebrow: { en: 'THE SYSTEM', es: 'EL SISTEMA' },
+            headline: { en: 'Seven bodies, pulling on each other.', es: 'Siete cuerpos que se atraen entre sí.' },
+            body: {
+              en: 'The Sun, Mercury, Venus, Earth, Mars, Jupiter and Saturn, in 2D, in units of AU, years and solar masses.',
+              es: 'El Sol, Mercurio, Venus, la Tierra, Marte, Júpiter y Saturno, en 2D, en unidades de UA, años y masas solares.',
+            },
+            span: 'col-span-2',
+          },
+          {
+            kind: 'text',
+            eyebrow: { en: 'EDIT A PLANET', es: 'EDITA UN PLANETA' },
+            headline: { en: 'Click, then change its mass.', es: 'Clic, y cambia su masa.' },
+            body: {
+              en: 'Double it, halve it, remove it or restore it. The drawn size grows with the mass.',
+              es: 'Duplícala, redúcela a la mitad, quítalo o restáuralo. El tamaño dibujado crece con la masa.',
+            },
+            span: 'col-span-2',
+          },
+          {
+            kind: 'text',
+            eyebrow: { en: 'THREE METHODS', es: 'TRES MÉTODOS' },
+            headline: { en: 'Switch live with 1, 2, 3.', es: 'Cambia en vivo con 1, 2, 3.' },
+            body: {
+              en: 'Euler, velocity Verlet and RK4, running on the same system, so you can see how each one behaves.',
+              es: 'Euler, Verlet de velocidad y RK4, sobre el mismo sistema, para ver cómo se comporta cada uno.',
+            },
+            span: 'col-span-2',
+          },
+          {
+            kind: 'text',
+            eyebrow: { en: 'ALSO', es: 'ADEMÁS' },
+            headline: { en: 'Trails, zoom, camera, speed.', es: 'Estelas, zoom, cámara, velocidad.' },
+            body: {
+              en: 'Fading orbit trails in each planet\'s color, pause, a movable camera, a resizable window and a custom app icon.',
+              es: 'Estelas de órbita que se desvanecen en el color de cada planeta, pausa, cámara movible, ventana redimensionable e ícono propio.',
+            },
+            span: 'col-span-2',
+          },
+        ],
+      },
+      {
+        type: 'note',
+        tone: 'light',
+        eyebrow: { en: 'HOW IT WORKS', es: 'CÓMO FUNCIONA' },
+        headline: { en: 'Gravity in plain words, solved in small steps.', es: 'La gravedad en palabras simples, resuelta en pasos pequeños.' },
+        paragraphs: {
+          en: [
+            'Every body pulls on every other body. The pull grows with the two masses and falls with the square of the distance, and Newton\'s second law turns it into an acceleration. For each body that gives two coupled equations, one for position and one for velocity, and all seven bodies have to be solved together. I work in AU, years and solar masses, so Earth\'s orbit has radius 1 and takes 1 year.',
+            'A seven-body system has no exact solution, so the program moves time forward in small steps. Euler uses the acceleration at the start of the step, the simplest choice. Velocity Verlet averages the old and new acceleration and is second order, which is why it is the default. RK4 samples the acceleration four times per step and is fourth order.',
+            'To check accuracy I use something the real system conserves. Total energy and angular momentum should never change, so the live readout of how far they drift is a direct measure of the error of the method.',
+          ],
+          es: [
+            'Cada cuerpo atrae a todos los demás. La atracción crece con las dos masas y disminuye con el cuadrado de la distancia, y la segunda ley de Newton la convierte en una aceleración. Para cada cuerpo salen dos ecuaciones acopladas, una de posición y otra de velocidad, y los siete cuerpos se resuelven juntos. Trabajo en UA, años y masas solares, así que la órbita de la Tierra tiene radio 1 y dura 1 año.',
+            'Un sistema de siete cuerpos no tiene solución exacta, así que el programa avanza el tiempo en pasos pequeños. Euler usa la aceleración al inicio del paso, la opción más simple. Verlet de velocidad promedia la aceleración vieja y la nueva y es de segundo orden, por eso es el método por defecto. RK4 mide la aceleración cuatro veces por paso y es de cuarto orden.',
+            'Para revisar la precisión uso algo que el sistema real conserva. La energía total y el momento angular nunca deberían cambiar, así que la lectura en vivo de cuánto se desvían mide directamente el error del método.',
+          ],
+        },
+      },
+      {
+        type: 'statement',
+        tone: 'dark',
+        eyebrow: { en: 'THE LESSON', es: 'LA LECCIÓN' },
+        text: {
+          en: 'A correct *formula* can still give a *wrong* simulation.',
+          es: 'Una *fórmula* correcta aún puede dar una simulación *equivocada*.',
+        },
+        body: {
+          en: 'Euler fails on orbits, which is why Verlet is the default. The physics is the same in all three methods; what changes is how carefully time is stepped.',
+          es: 'Euler falla en las órbitas, por eso Verlet es el método por defecto. La física es la misma en los tres métodos; lo que cambia es qué tan cuidadoso es el avance del tiempo.',
+        },
+      },
+      {
+        type: 'datatable',
+        tone: 'dark',
+        eyebrow: { en: 'RESULTS', es: 'RESULTADOS' },
+        heading: { en: 'Euler spirals out. Verlet and RK4 hold the orbit.', es: 'Euler se espiraliza hacia afuera. Verlet y RK4 mantienen la órbita.' },
+        body: {
+          en: 'The Sun and Earth for 100 years with a step of 0.01, measured with the final code. Earth should stay at exactly 1 AU.',
+          es: 'El Sol y la Tierra durante 100 años con un paso de 0.01, medido con el código final. La Tierra debería quedarse exactamente a 1 UA.',
+        },
+        caption: { en: 'Euler, velocity Verlet and RK4 compared on the Sun and Earth over 100 years', es: 'Comparación de Euler, Verlet de velocidad y RK4 con el Sol y la Tierra durante 100 años' },
+        columns: [
+          { en: 'Method', es: 'Método' },
+          { en: 'Earth to Sun after 100 yr', es: 'Tierra al Sol tras 100 años' },
+          { en: 'Energy drift ΔE/E', es: 'Deriva de energía ΔE/E' },
+          { en: 'Measured order', es: 'Orden medido' },
+        ],
+        rows: [
+          [{ en: 'Euler', es: 'Euler' }, { en: '6.26 AU', es: '6.26 UA' }, { en: '0.854 (85% gained)', es: '0.854 (85% ganado)' }, { en: '0.4 to 0.9', es: '0.4 a 0.9' }],
+          [{ en: 'Velocity Verlet', es: 'Verlet de velocidad' }, { en: '1.00003 AU', es: '1.00003 UA' }, { en: '1.1 × 10⁻⁵', es: '1.1 × 10⁻⁵' }, { en: 'about 2', es: 'cerca de 2' }],
+          [{ en: 'RK4', es: 'RK4' }, { en: '0.99998 AU', es: '0.99998 UA' }, { en: '−1.4 × 10⁻⁵', es: '−1.4 × 10⁻⁵' }, { en: 'about 4.8 and 4.3, then the float limit', es: 'cerca de 4.8 y 4.3, luego el límite de float' }],
+        ],
+        note: {
+          en: 'The drift of about 10⁻⁵ for Verlet and RK4 is the precision limit of float, not of the methods. The order is measured by halving the step: Euler\'s theoretical order is 1, and at these step sizes its error is still several AU, so it has not reached that regime.',
+          es: 'La deriva de cerca de 10⁻⁵ en Verlet y RK4 es el límite de precisión de float, no de los métodos. El orden se mide reduciendo el paso a la mitad: el orden teórico de Euler es 1, y con estos pasos su error aún es de varias UA, así que no llega a ese régimen.',
+        },
+        figures: [
+          {
+            image: '/projects/gravity-sandbox/drift.webp',
+            alt: {
+              en: 'Line chart of relative energy drift over 100 years on a log scale. Euler climbs to about 0.3. Velocity Verlet and RK4 stay between 10 to the minus 6 and 10 to the minus 5, near a dashed float precision floor.',
+              es: 'Gráfica de la deriva relativa de energía durante 100 años en escala logarítmica. Euler sube hasta cerca de 0.3. Verlet de velocidad y RK4 se quedan entre 10 a la menos 6 y 10 a la menos 5, cerca de una línea punteada que marca el límite de precisión de float.',
+            },
+            caption: {
+              en: 'Energy drift over time. Euler gains energy at every step; the other two sit at the float floor.',
+              es: 'Deriva de energía en el tiempo. Euler gana energía en cada paso; los otros dos se quedan en el límite de float.',
+            },
+          },
+          {
+            image: '/projects/gravity-sandbox/conv.webp',
+            alt: {
+              en: 'Log-log chart of Earth position error after one year against time step. Euler follows a slope-1 line, velocity Verlet follows slope 2, and RK4 follows slope 4 until it flattens near 3 times 10 to the minus 5 AU.',
+              es: 'Gráfica log-log del error de posición de la Tierra tras un año contra el paso de tiempo. Euler sigue una pendiente 1, Verlet de velocidad una pendiente 2 y RK4 una pendiente 4 hasta que se aplana cerca de 3 por 10 a la menos 5 UA.',
+            },
+            caption: {
+              en: 'Convergence: halve the step and see how fast the error shrinks. RK4 flattens where float runs out of precision.',
+              es: 'Convergencia: reduce el paso a la mitad y mira qué tan rápido baja el error. RK4 se aplana donde float se queda sin precisión.',
+            },
+          },
+        ],
+      },
+      {
+        type: 'bento',
+        tone: 'soft',
+        eyebrow: { en: 'EXPERIMENTS', es: 'EXPERIMENTOS' },
+        heading: { en: 'Breaking the solar system on purpose.', es: 'Romper el sistema solar a propósito.' },
+        tiles: [
+          {
+            kind: 'art',
+            image: '/projects/gravity-sandbox/app3.webp',
+            caption: { en: 'Jupiter at 1024 times its mass, 77 years in', es: 'Júpiter con 1024 veces su masa, 77 años después' },
+            span: 'col-span-2 row-span-2',
+            position: 'left center',
+          },
+          {
+            kind: 'art',
+            image: '/projects/gravity-sandbox/app4.webp',
+            caption: { en: 'Euler after 7 years: the orbits drift outward and overlap', es: 'Euler tras 7 años: las órbitas se desplazan hacia afuera y se superponen' },
+            span: 'col-span-2 row-span-2',
+            position: 'left center',
+          },
+          {
+            kind: 'text',
+            eyebrow: { en: 'KEPLER\'S THIRD LAW', es: 'TERCERA LEY DE KEPLER' },
+            headline: { en: 'Earth and Mars match to 0.001%.', es: 'La Tierra y Marte coinciden al 0.001%.' },
+            body: {
+              en: 'With RK4. Jupiter is 0.19% off, which I traced to my starting condition ignoring Jupiter\'s own mass, not to numerical error.',
+              es: 'Con RK4. Júpiter se desvía 0.19%, y lo rastreé a que mi condición inicial ignora la masa del propio Júpiter, no a un error numérico.',
+            },
+            span: 'col-span-2',
+          },
+          {
+            kind: 'text',
+            eyebrow: { en: 'CHANGING MASSES', es: 'CAMBIAR MASAS' },
+            headline: { en: 'Stable up to Jupiter × 100.', es: 'Estable hasta Júpiter × 100.' },
+            body: {
+              en: 'Over 100 years. At × 500 and × 1000, close encounters eject planets. Removing Jupiter leaves the system stable, but all of it drifts because of net momentum.',
+              es: 'Durante 100 años. Con × 500 y × 1000, los encuentros cercanos expulsan planetas. Quitar a Júpiter deja el sistema estable, pero todo se desplaza por el momento neto.',
+            },
+            span: 'col-span-2',
+          },
+        ],
+      },
+      {
+        type: 'note',
+        tone: 'light',
+        eyebrow: { en: 'REFLECTIONS', es: 'REFLEXIONES' },
+        headline: { en: 'What I learned, and what is still rough.', es: 'Lo que aprendí, y lo que sigue sin pulir.' },
+        paragraphs: {
+          en: [
+            'A correct formula can still give a wrong simulation if the time stepping is careless. Float precision also sets a floor of about 10⁻⁵ on the energy drift, so part of what looks like method error is the number type.',
+            'I split the code into several files, with the math separated from the graphics, so I could test the physics with console programs. My instructor, Paul Watta, thought this was more than the course needed. I agree: it was a design choice, not a necessity.',
+            'Known limitations: bodies beyond 100 AU are not marked as ejected (planned in the proposal, then cut), the zoom key in the macOS app has no lower limit, and mass changes leave the system with net momentum.',
+            'What I would do next: handle ejected bodies, re-center the system after a mass change, and add an adaptive time step.',
+          ],
+          es: [
+            'Una fórmula correcta aún puede dar una simulación equivocada si el avance del tiempo es descuidado. La precisión de float además fija un piso de cerca de 10⁻⁵ en la deriva de energía, así que parte de lo que parece error del método es el tipo de número.',
+            'Dividí el código en varios archivos, con las matemáticas separadas de los gráficos, para poder probar la física con programas de consola. Mi profesor, Paul Watta, pensó que era más de lo que el curso necesitaba. Estoy de acuerdo: fue una decisión de diseño, no una necesidad.',
+            'Limitaciones conocidas: los cuerpos más allá de 100 UA no se marcan como expulsados (estaba en la propuesta, luego lo recorté), la tecla de zoom de la app de macOS no tiene un límite inferior, y los cambios de masa dejan al sistema con momento neto.',
+            'Lo que haría después: manejar los cuerpos expulsados, recentrar el sistema tras un cambio de masa y agregar un paso de tiempo adaptativo.',
+          ],
+        },
+      },
+      {
+        type: 'links',
+        tone: 'dark',
+        eyebrow: { en: 'SOURCE, REPORT AND LICENSE', es: 'CÓDIGO, INFORME Y LICENCIA' },
+        heading: { en: 'Read it, run it, reuse it with credit.', es: 'Léelo, ejecútalo, reutilízalo dando crédito.' },
+        links: [
+          { href: 'https://github.com/CharlosXZD/ECE270_Gravity_Sandbox', label: { en: 'Source code on GitHub', es: 'Código en GitHub' } },
+          { href: '/projects/gravity-sandbox/Gravity_Sandbox_Final_Report.pdf', label: { en: 'Final report (PDF)', es: 'Informe final (PDF)' } },
+        ],
+        license: {
+          eyebrow: { en: 'LICENSE', es: 'LICENCIA' },
+          text: {
+            en: 'Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0). Others can use and modify it with credit, but not commercially.',
+            es: 'Creative Commons Atribución-NoComercial 4.0 (CC BY-NC 4.0). Otros pueden usarlo y modificarlo dando crédito, pero no con fines comerciales.',
+          },
+          href: 'https://creativecommons.org/licenses/by-nc/4.0/',
+          linkLabel: { en: 'Read the license', es: 'Leer la licencia' },
+        },
+        disclosure: {
+          eyebrow: { en: 'AI ASSISTANCE', es: 'USO DE IA' },
+          text: {
+            en: 'I designed and wrote the program myself. I used Claude (Anthropic) for the graphs, the class diagram, console test programs, help finding bugs, the app icon, a few small edits I asked for, and drafting the report, README and documentation, which I reviewed and edited.',
+            es: 'Yo diseñé y escribí el programa. Usé Claude (Anthropic) para las gráficas, el diagrama de clases, los programas de prueba de consola, ayuda para encontrar errores, el ícono de la app, algunas ediciones pequeñas que pedí, y para redactar el informe, el README y la documentación, que revisé y edité.',
+          },
+        },
+      },
+      { type: 'glance', tone: 'light' },
+    ],
+  },
 ]
 
 export const comingSoonProjects = [
